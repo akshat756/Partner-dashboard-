@@ -1942,8 +1942,7 @@ function render(){if(!Q.some(x=>x[0]===UI.queue))UI.queue='all';UI.selMode=false
   const na=alertRows().length;$('#hbn').textContent=na||'';$('#hb').setAttribute('aria-label',na?`Menu, ${na} need attention`:'Menu');
   $('#side').innerHTML=sideHTML();
   $('#bar').hidden=UI.view!=='orders'||!!UI.oid;
-  const so=S.orders.filter(o=>o.sos);
-  $('#main').innerHTML=(so.length?`<div class="sosb" role="alert">${so.map(o=>{const b=baOf(o);return`<div class="sosr"><span class="sdot" aria-hidden="true"></span><b>SOS</b><span>${esc(b?b.n:'')} (BA) · <a href="#${o.id.toLowerCase()}">${o.id}</a> · ${esc(o.sosAt||'')} · ${esc(o.sosLoc||o.cust.addr)}</span><button type="button" data-act="O44" data-oid="${o.id}">Handle SOS</button></div>`}).join('')}</div>`:'')+(UI.view==='log'?logView():UI.view==='map'?mapView():UI.view==='bas'?basView():UI.view==='attention'?attnView():ordersView())}
+  $('#main').innerHTML=(UI.view==='log'?logView():UI.view==='map'?mapView():UI.view==='bas'?basView():UI.view==='attention'?attnView():ordersView())}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');return d&&d.v===2&&d.sv===SV&&Array.isArray(d.orders)&&d.day===dayOff(0)?d:null}catch(e){return null}}
 function commit(){S.orders.forEach(o=>{if(o.pay.mode==='Cash'&&o.pay.st==='Paid'&&o.cashIn===undefined&&o.state!=='Closed')o.cashIn=''});S.orders.forEach(syncJ);save();render()}
